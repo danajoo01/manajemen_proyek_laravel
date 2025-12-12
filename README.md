@@ -1,59 +1,253 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+﻿# Project Management System
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Aplikasi manajemen proyek berbasis Laravel dengan sistem otorisasi berbasis peran (RBAC) yang ketat untuk organisasi kecil. Sistem ini memfasilitasi manajemen proyek, pesanan, keuangan, dan pengguna dengan kontrol akses yang granular.
 
-## About Laravel
+##  Daftar Isi
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+- [Teknologi](#teknologi)
+- [Fitur Utama](#fitur-utama)
+- [Requirement](#requirement)
+- [Instalasi](#instalasi)
+- [Konfigurasi](#konfigurasi)
+- [Test Credentials](#test-credentials)
+- [Struktur Database](#struktur-database)
+- [Role & Permission](#role--permission)
+- [Panduan Penggunaan](#panduan-penggunaan)
+- [Troubleshooting](#troubleshooting)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+##  Teknologi
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+| Teknologi | Versi |
+|-----------|-------|
+| Laravel | 12.42.0 |
+| PHP | 8.0+ |
+| MySQL | 8.0+ |
+| Bootstrap | 5.3.0 |
+| DataTables | 1.13.7 |
+| Chart.js | 4.4.0 |
+| Spatie Permission | 6.23.0 |
+| Yajra DataTables | 12.6.3 |
 
-## Learning Laravel
+##  Fitur Utama
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+### 1. Manajemen Pengguna
+- CRUD pengguna dengan role assignment
+- Autentikasi & otorisasi berbasis peran
+- 4 role: Super Admin, Manager, Staff, Finance
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 2. Manajemen Pelanggan
+- Kelola data pelanggan
+- DataTables pagination & search
 
-## Laravel Sponsors
+### 3. Manajemen Proyek
+- Buat, edit, hapus proyek
+- Status tracking & date range
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+### 4. Manajemen Tugas
+- Assign tugas ke staff
+- Priority & status tracking
 
-### Premium Partners
+### 5. Manajemen Pesanan
+- Order management & tracking
+- Automatic finance record creation
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+### 6. Manajemen Keuangan
+- Income & expense tracking
+- Financial reports
 
-## Contributing
+### 7. Dashboard & Reporting
+- Real-time statistics
+- Charts visualization
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+### 8. Sidebar Collapsible
+- Toggle sidebar dengan localStorage
+- Responsive layout
 
-## Code of Conduct
+##  Requirement
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+- PHP >= 8.0
+- Composer
+- MySQL >= 8.0
+- Laragon / XAMPP / Web server / Docker
 
-## Security Vulnerabilities
+##  Instalasi
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+### 1. Setup Project
+\\\ash
+cd c:\laragon\www\proyek
+\\\
 
-## License
+### 2. Install Dependencies
+\\\ash
+composer install
+\\\
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### 3. Generate App Key
+\\\ash
+php artisan key:generate
+\\\
+
+### 4. Setup Database
+\\\sql
+CREATE DATABASE proyek_db_test;
+\\\
+
+### 5. Konfigurasi .env
+\\\env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=proyek_db_test
+DB_USERNAME=root
+DB_PASSWORD=
+APP_LOCALE=id
+\\\
+
+### 6. Run Migrations & Seeders
+\\\ash
+php artisan migrate:fresh --seed
+\\\
+
+### 7. Start Development Server
+\\\ash
+php artisan serve --host=127.0.0.1 --port=8000
+\\\
+
+Akses di: \http://127.0.0.1:8000\
+
+##  Test Credentials
+
+| Username | Email | Password | Role |
+|----------|-------|----------|------|
+| Super Admin | superadmin@example.com | password123 | Super Admin |
+| Manager User | manager@example.com | password123 | Manager |
+| Staff User | staff@example.com | password123 | Staff |
+| Finance User | finance@example.com | password123 | Finance |
+
+##  Struktur Database
+
+### Core Tables
+- **users** - User management
+- **customers** - Customer data
+- **orders** - Order management
+- **projects** - Project tracking
+- **tasks** - Task assignment
+- **finances** - Financial records
+
+### Spatie Permission Tables
+- roles, permissions, role_has_permissions, model_has_roles
+
+##  Role & Permission
+
+### Super Admin
+- Full access ke semua fitur
+- Manage users, roles, permissions
+
+### Manager
+- Manage projects, customers, orders
+- Assign tasks ke staff
+- View reports & finances
+
+### Staff
+- View assigned tasks
+- View projects
+- Create & update tasks
+
+### Finance
+- Manage finance records
+- View reports & orders
+- No edit/delete permissions
+
+##  Panduan Penggunaan
+
+### Login & Dashboard
+1. Akses \http://127.0.0.1:8000\
+2. Masukkan credentials
+3. Dashboard menampilkan statistik sesuai role
+
+### Manajemen Modul
+- **Users**: Super Admin only - CRUD users dengan role assignment
+- **Customers**: Manager & Super Admin - Manage customer data
+- **Projects**: Manager & Super Admin - Track projects
+- **Tasks**: Staff & above - Manage tasks
+- **Orders**: Manager & Super Admin - Order management
+- **Finances**: Finance & Super Admin - Financial tracking
+- **Reports**: Finance & Super Admin - Analytics & reporting
+
+### Sidebar Toggle
+- Click chevron icon di top sidebar
+- Sidebar collapse ke 60px width
+- State tersimpan di localStorage
+
+##  Troubleshooting
+
+### Database Connection Error
+\\\ash
+php artisan migrate:fresh --seed
+\\\
+
+### 403 Unauthorized
+- Login sebagai Super Admin
+- Verify user permissions
+
+### Data tidak muncul
+\\\ash
+php artisan view:clear
+php artisan config:clear
+\\\
+
+### Cache Issues
+\\\ash
+php artisan cache:clear
+php artisan config:clear
+php artisan view:clear
+\\\
+
+##  Project Structure
+
+\\\
+proyek/
+ app/Http/Controllers/       (9 Controllers)
+ app/Models/                 (6 Models)
+ database/migrations/        (Spatie + Custom)
+ database/seeders/           (RolePermissionSeeder, UserSeeder)
+ resources/views/            (31+ Templates)
+ routes/web.php             (RESTful Routes)
+ .env                        (Configuration)
+\\\
+
+##  RESTful Routes
+
+- GET/POST /users - User management
+- GET/POST /customers - Customer management
+- GET/POST /projects - Project management
+- GET/POST /tasks - Task management
+- GET/POST /orders - Order management
+- GET/POST /finances - Finance management
+- GET /reports - Reports & analytics
+
+##  Key Features
+
+-  RBAC dengan Spatie Permission
+-  DataTables AJAX pagination
+-  Responsive Bootstrap 5 UI
+-  Sidebar collapse dengan localStorage
+-  Permission-based authorization
+-  Financial tracking & reporting
+-  Project & task management
+-  Session-based authentication
+
+##  Support & Documentation
+
+- Laravel: https://laravel.com/docs
+- Spatie Permission: https://spatie.be/docs/laravel-permission
+- DataTables: https://datatables.net/
+- Bootstrap: https://getbootstrap.com/
+
+---
+
+**Last Updated:** December 12, 2025  
+**Version:** 1.0.0  
+**Laravel Version:** 12.42.0  
+**Status:** Production Ready
+**Cretaed By** Danang Fathurrohman
